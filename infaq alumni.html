@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Monitoring Infaq - Reuni PPMQ Al-Mu'min Ke-3 2025</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f9fc;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+            background-image: linear-gradient(to bottom, #f5f9fc, #e6f0f7);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: linear-gradient(135deg, #1a5f7a, #2c8c99);
+            color: white;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .logo {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            color: #ffd166;
+        }
+        
+        h1 {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        .payment-info {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+            font-size: 0.95rem;
+        }
+        
+        .payment-info h3 {
+            margin-bottom: 10px;
+            color: #ffd166;
+        }
+        
+        .dashboard {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .card-title {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            color: #1a5f7a;
+            font-size: 1.3rem;
+        }
+        
+        .card-title i {
+            margin-right: 10px;
+            font-size: 1.5rem;
+        }
+        
+        .amount {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #2c8c99;
+            text-align: center;
+            margin: 15px 0;
+        }
+        
+        .amount.infaq {
+            color: #06d6a0;
+        }
+        
+        .amount.sponsor {
+            color: #118ab2;
+        }
+        
+        .amount.expense {
+            color: #ef476f;
+        }
+        
+        .amount.balance {
+            color: #ffd166;
+        }
+        
+        .form-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .form-container {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .form-title {
+            color: #1a5f7a;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #e6f0f7;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+        
+        input, select, textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border 0.3s;
+        }
+        
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #2c8c99;
+            box-shadow: 0 0 0 2px rgba(44, 140, 153, 0.2);
+        }
+        
+        button {
+            background: linear-gradient(to right, #1a5f7a, #2c8c99);
+            color: white;
+            border: none;
+            padding: 14px 25px;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        button:hover {
+            background: linear-gradient(to right, #154d65, #227a87);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        button i {
+            margin-right: 8px;
+        }
+        
+        .table-container {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            margin-bottom: 30px;
+            overflow-x: auto;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+        
+        th {
+            background-color: #f8fafc;
+            padding: 15px;
+            text-align: left;
+            color: #1a5f7a;
+            border-bottom: 2px solid #e6f0f7;
+            font-weight: 700;
+        }
+        
+        td {
+            padding: 15px;
+            border-bottom: 1px solid #e6f0f7;
+        }
+        
+        tr:hover {
+            background-color: #f8fafc;
+        }
+        
+        .date-badge {
+            display: inline-block;
+            background-color: #e6f0f7;
+            color: #1a5f7a;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+        
+        .infaq-badge {
+            background-color: #d4f4e5;
+            color: #06a87a;
+        }
+        
+        .sponsor-badge {
+            background-color: #d4edf7;
+            color: #118ab2;
+        }
+        
+        .expense-badge {
+            background-color: #fce4e9;
+            color: #ef476f;
+        }
+        
+        .delete-btn {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+        }
+        
+        .delete-btn:hover {
+            background-color: #f1b0b7;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 20px;
+            margin-top: 30px;
+            color: #7a8a9e;
+            font-size: 0.9rem;
+            border-top: 1px solid #e6f0f7;
+        }
+        
+        @media (max-width: 768px) {
+            .dashboard, .form-section {
+                grid-template-columns: 1fr;
+            }
+            
+            h1 {
+                font-size: 1.8rem;
+            }
+            
+            .amount {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <i class="fas fa-mosque"></i>
+            </div>
+            <h1>Monitoring Infaq & Keuangan</h1>
+            <div class="subtitle">Reuni PPMQ Al-Mu'min Ke-3 2025</div>
+            
+            <div class="payment-info">
+                <h3><i class="fas fa-university"></i> Informasi Pembayaran</h3>
+                <p><strong>Bank BCA:</strong> No. Rek: 4377241010 a.n. Rai Muhammad Syabani</p>
+                <p><strong>Konfirmasi:</strong> Kirim bukti transfer ke 📲 0851-7440-2410 (Rai Muhammad Syabani)</p>
+            </div>
+        </header>
+        
+        <div class="dashboard">
+            <div class="card">
+                <div class="card-title">
+                    <i class="fas fa-donate"></i>
+                    <h3>Total Infaq Terkumpul</h3>
+                </div>
+                <div class="amount infaq" id="totalInfaq">Rp 0</div>
+                <p>Update per: <span id="lastUpdateInfaq">-</span></p>
+                <p>Jumlah donatur: <span id="donaturCount">0</span> orang</p>
+            </div>
+            
+            <div class="card">
+                <div class="card-title">
+                    <i class="fas fa-handshake"></i>
+                    <h3>Sponsorship Masuk</h3>
+                </div>
+                <div class="amount sponsor" id="totalSponsor">Rp 0</div>
+                <p>Update per: <span id="lastUpdateSponsor">-</span></p>
+            </div>
+            
+            <div class="card">
+                <div class="card-title">
+                    <i class="fas fa-money-bill-wave"></i>
+                    <h3>Total Pengeluaran</h3>
+                </div>
+                <div class="amount expense" id="totalExpense">Rp 0</div>
+                <p>Update per: <span id="lastUpdateExpense">-</span></p>
+            </div>
+            
+            <div class="card">
+                <div class="card-title">
+                    <i class="fas fa-balance-scale"></i>
+                    <h3>Saldo Tersedia</h3>
+                </div>
+                <div class="amount balance" id="totalBalance">Rp 0</div>
+                <p>Total dana yang dapat digunakan</p>
+            </div>
+        </div>
+        
+        <div class="form-section">
+            <div class="form-container">
+                <h2 class="form-title"><i class="fas fa-plus-circle"></i> Tambah Infaq Masuk</h2>
+                <form id="infaqForm">
+                    <div class="form-group">
+                        <label for="infaqDate">Tanggal</label>
+                        <input type="date" id="infaqDate" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="infaqName">Nama Donatur</label>
+                        <input type="text" id="infaqName" placeholder="Nama donatur" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="infaqAmount">Jumlah Infaq</label>
+                        <input type="number" id="infaqAmount" placeholder="Jumlah dalam rupiah" min="0" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="infaqNote">Keterangan (opsional)</label>
+                        <textarea id="infaqNote" rows="3" placeholder="Catatan tambahan"></textarea>
+                    </div>
+                    <button type="submit"><i class="fas fa-save"></i> Simpan Data Infaq</button>
+                </form>
+            </div>
+            
+            <div class="form-container">
+                <h2 class="form-title"><i class="fas fa-plus-circle"></i> Tambah Sponsorship</h2>
+                <form id="sponsorForm">
+                    <div class="form-group">
+                        <label for="sponsorDate">Tanggal</label>
+                        <input type="date" id="sponsorDate" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="sponsorName">Nama Sponsor</label>
+                        <input type="text" id="sponsorName" placeholder="Nama sponsor/perusahaan" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="sponsorAmount">Jumlah Sponsorship</label>
+                        <input type="number" id="sponsorAmount" placeholder="Jumlah dalam rupiah" min="0" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="sponsorNote">Keterangan (opsional)</label>
+                        <textarea id="sponsorNote" rows="3" placeholder="Jenis sponsorship atau catatan"></textarea>
+                    </div>
+                    <button type="submit"><i class="fas fa-save"></i> Simpan Data Sponsorship</button>
+                </form>
+            </div>
+            
+            <div class="form-container">
+                <h2 class="form-title"><i class="fas fa-plus-circle"></i> Tambah Pengeluaran</h2>
+                <form id="expenseForm">
+                    <div class="form-group">
+                        <label for="expenseDate">Tanggal</label>
+                        <input type="date" id="expenseDate" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="expenseItem">Keperluan</label>
+                        <input type="text" id="expenseItem" placeholder="Untuk keperluan apa" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="expenseAmount">Jumlah Pengeluaran</label>
+                        <input type="number" id="expenseAmount" placeholder="Jumlah dalam rupiah" min="0" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="expenseNote">Keterangan (opsional)</label>
+                        <textarea id="expenseNote" rows="3" placeholder="Detail pengeluaran"></textarea>
+                    </div>
+                    <button type="submit"><i class="fas fa-save"></i> Simpan Data Pengeluaran</button>
+                </form>
+            </div>
+        </div>
+        
+        <div class="table-container">
+            <h2 class="form-title"><i class="fas fa-list"></i> Daftar Infaq Masuk</h2>
+            <p>Total <span id="infaqCount">0</span> data infaq</p>
+            <table id="infaqTable">
+                <thead>
+                    <tr>
+                        <th>No</th>
+                        <th>Tanggal</th>
+                        <th>Nama Donatur</th>
+                        <th>Jumlah</th>
+                        <th>Keterangan</th>
+                        <th>Aksi</th>
+                    </tr>
+                </thead>
+                <tbody id="infaqTableBody">
+                    <!-- Data akan ditambahkan via JavaScript -->
+                </tbody>
+            </table>
+        </div>
+        
+        <div class="table-container">
+            <h2 class="form-title"><i class="fas fa-list"></i> Daftar Sponsorship</h2>
+            <table id="sponsorTable">
+                <thead>
+                    <tr>
+                        <th>Tanggal</th>
+                        <th>Nama Sponsor</th>
+                        <th>Jumlah</th>
+                        <th>Keterangan</th>
+                        <th>Aksi</th>
+                    </tr>
+                </thead>
+                <tbody id="sponsorTableBody">
+                    <!-- Data akan ditambahkan via JavaScript -->
+                </tbody>
+            </table>
+        </div>
+        
+        <div class="table-container">
+            <h2 class="form-title"><i class="fas fa-list"></i> Daftar Pengeluaran</h2>
+            <table id="expenseTable">
+                <thead>
+                    <tr>
+                        <th>Tanggal</th>
+                        <th>Keperluan</th>
+                        <th>Jumlah</th>
+                        <th>Keterangan</th>
+                        <th>Aksi</th>
+                    </tr>
+                </thead>
+                <tbody id="expenseTableBody">
+                    <!-- Data akan ditambahkan via JavaScript -->
+                </tbody>
+            </table>
+        </div>
+        
+        <footer>
+            <p>Aplikasi Monitoring Infaq Reuni PPMQ Al-Mu'min Ke-3 2025</p>
+            <p>© 2025 - Dibuat dengan <i class="fas fa-heart" style="color:#ef476f;"></i> untuk kemudahan pengelolaan keuangan</p>
+        </footer>
+    </div>
+
+    <script>
+        // Data infaq yang sudah masuk (dari informasi yang diberikan)
+        const existingInfaqData = [
+            { date: '2025-06-01', name: 'Ustd Mahyudin', amount: 200000, note: 'Infaq awal' },
+            { date: '2025-06-01', name: 'Itmam', amount: 200000, note: 'Infaq awal' },
+            { date: '2025-06-01', name: 'Ustd Ibad', amount: 1000000, note: 'Infaq awal' },
+            { date: '2025-06-01', name: 'Ustad Darus', amount: 200000, note: 'Infaq awal' },
+            { date: '2025-06-01', name: 'Ibnu Sulthoon', amount: 200000, note: 'Infaq awal' },
+            { date: '2025-06-01', name: 'Rai Muhammad', amount: 500000, note: 'Infaq awal' },
+            { date: '2025-06-01', name: 'Ai siti', amount: 250000, note: 'Infaq awal' },
+            { date: '2025-06-01', name: 'Zahari', amount: 200000, note: 'Infaq awal' },
+            { date: '2025-06-01', name: 'Faris', amount: 200000, note: 'Infaq awal' },
+            { date: '2025-06-01', name: 'Syifa nf', amount: 100000, note: 'Infaq awal' },
+            { date: '2025-06-01', name: 'Dafa alif', amount: 100000, note: 'Infaq awal' },
+            { date: '2025-06-01', name: 'Adinda frilli', amount: 200000, note: 'Infaq awal' },
+            { date: '2025-06-01', name: 'Syarief Azka', amount: 150000, note: 'Infaq awal' },
+            { date: '2025-06-01', name: 'Dodo', amount: 100000, note: 'Infaq awal' },
+            { date: '2025-06-01', name: 'Siti Saroh', amount: 200000, note: 'Infaq awal' }
+        ];
+
+        // Inisialisasi data jika belum ada di localStorage
+        document.addEventListener('DOMContentLoaded', function() {
+            // Set tanggal default ke hari ini
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('infaqDate').value = today;
+            document.getElementById('sponsorDate').value = today;
+            document.getElementById('expenseDate').value = today;
+            
+            // Inisialisasi data di localStorage jika kosong
+            if (!localStorage.getItem('infaqData')) {
+                // Simpan data infaq yang sudah ada
+                localStorage.setItem('infaqData', JSON.stringify(existingInfaqData));
+            }
+            
+            if (!localStorage.getItem('sponsorData')) {
+                localStorage.setItem('sponsorData', JSON.stringify([]));
+            }
+            
+            if (!localStorage.getItem('expenseData')) {
+                localStorage.setItem('expenseData', JSON.stringify([]));
+            }
+            
+            // Tampilkan data yang sudah ada
+            loadData();
+            updateDashboard();
+            
+            // Tambahkan data sponsorship contoh untuk demo
+            if (JSON.parse(localStorage.getItem('sponsorData')).length === 0) {
+                addSampleSponsorData();
+            }
+        });
+        
+        // Fungsi untuk menambahkan data sponsorship contoh
+        function addSampleSponsorData() {
+            const sampleSponsor = [
+                { date: '2025-06-10', name: 'PT Sejahtera Abadi', amount: 5000000, note: 'Sponsor utama' },
+                { date: '2025-06-22', name: 'Toko Buku Al-Mu\'min', amount: 2000000, note: 'Sponsor merchandise' }
+            ];
+            
+            localStorage.setItem('sponsorData', JSON.stringify(sampleSponsor));
+            
+            loadData();
+            updateDashboard();
+        }
+        
+        // Format angka ke format mata uang Rupiah
+        function formatRupiah(amount) {
+            return new Intl.NumberFormat('id-ID', {
+                style: 'currency',
+                currency: 'IDR',
+                minimumFractionDigits: 0
+            }).format(amount);
+        }
+        
+        // Format tanggal ke format Indonesia
+        function formatDate(dateString) {
+            const options = { day: 'numeric', month: 'long', year: 'numeric' };
+            return new Date(dateString).toLocaleDateString('id-ID', options);
+        }
+        
+        // Fungsi untuk memperbarui dashboard
+        function updateDashboard() {
+            const infaqData = JSON.parse(localStorage.getItem('infaqData'));
+            const sponsorData = JSON.parse(localStorage.getItem('sponsorData'));
+            const expenseData = JSON.parse(localStorage.getItem('expenseData'));
+            
+            // Hitung total
+            const totalInfaq = infaqData.reduce((sum, item) => sum + item.amount, 0);
+            const totalSponsor = sponsorData.reduce((sum, item) => sum + item.amount, 0);
+            const totalExpense = expenseData.reduce((sum, item) => sum + item.amount, 0);
+            const totalBalance = totalInfaq + totalSponsor - totalExpense;
+            
+            // Update tampilan dashboard
+            document.getElementById('totalInfaq').textContent = formatRupiah(totalInfaq);
+            document.getElementById('totalSponsor').textContent = formatRupiah(totalSponsor);
+            document.getElementById('totalExpense').textContent = formatRupiah(totalExpense);
+            document.getElementById('totalBalance').textContent = formatRupiah(totalBalance);
+            
+            // Update jumlah donatur
+            document.getElementById('donaturCount').textContent = infaqData.length;
+            
+            // Update tanggal terakhir
+            if (infaqData.length > 0) {
+                // Cari tanggal terbaru
+                const dates = infaqData.map(item => new Date(item.date));
+                const latestDate = new Date(Math.max(...dates));
+                document.getElementById('lastUpdateInfaq').textContent = formatDate(latestDate);
+            }
+            
+            if (sponsorData.length > 0) {
+                const dates = sponsorData.map(item => new Date(item.date));
+                const latestDate = new Date(Math.max(...dates));
+                document.getElementById('lastUpdateSponsor').textContent = formatDate(latestDate);
+            }
+            
+            if (expenseData.length > 0) {
+                const dates = expenseData.map(item => new Date(item.date));
+                const latestDate = new Date(Math.max(...dates));
+                document.getElementById('lastUpdateExpense').textContent = formatDate(latestDate);
+            }
+        }
+        
+        // Fungsi untuk memuat data ke tabel
+        function loadData() {
+            // Load data infaq
+            const infaqData = JSON.parse(localStorage.getItem('infaqData'));
+            const infaqTableBody = document.getElementById('infaqTableBody');
+            infaqTableBody.innerHTML = '';
+            
+            // Update jumlah data infaq
+            document.getElementById('infaqCount').textContent = infaqData.length;
+            
+            infaqData.forEach((item, index) => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${index + 1}</td>
+                    <td><span class="date-badge infaq-badge">${formatDate(item.date)}</span></td>
+                    <td>${item.name}</td>
+                    <td>${formatRupiah(item.amount)}</td>
+                    <td>${item.note || '-'}</td>
+                    <td><button class="delete-btn" onclick="deleteInfaq(${index})"><i class="fas fa-trash"></i> Hapus</button></td>
+                `;
+                infaqTableBody.appendChild(row);
+            });
+            
+            // Load data sponsor
+            const sponsorData = JSON.parse(localStorage.getItem('sponsorData'));
+            const sponsorTableBody = document.getElementById('sponsorTableBody');
+            sponsorTableBody.innerHTML = '';
+            
+            sponsorData.forEach((item, index) => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td><span class="date-badge sponsor-badge">${formatDate(item.date)}</span></td>
+                    <td>${item.name}</td>
+                    <td>${formatRupiah(item.amount)}</td>
+                    <td>${item.note || '-'}</td>
+                    <td><button class="delete-btn" onclick="deleteSponsor(${index})"><i class="fas fa-trash"></i> Hapus</button></td>
+                `;
+                sponsorTableBody.appendChild(row);
+            });
+            
+            // Load data expense
+            const expenseData = JSON.parse(localStorage.getItem('expenseData'));
+            const expenseTableBody = document.getElementById('expenseTableBody');
+            expenseTableBody.innerHTML = '';
+            
+            expenseData.forEach((item, index) => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td><span class="date-badge expense-badge">${formatDate(item.date)}</span></td>
+                    <td>${item.item}</td>
+                    <td>${formatRupiah(item.amount)}</td>
+                    <td>${item.note || '-'}</td>
+                    <td><button class="delete-btn" onclick="deleteExpense(${index})"><i class="fas fa-trash"></i> Hapus</button></td>
+                `;
+                expenseTableBody.appendChild(row);
+            });
+        }
+        
+        // Fungsi untuk menambah data infaq
+        document.getElementById('infaqForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const infaqData = JSON.parse(localStorage.getItem('infaqData'));
+            const newInfaq = {
+                date: document.getElementById('infaqDate').value,
+                name: document.getElementById('infaqName').value,
+                amount: parseInt(document.getElementById('infaqAmount').value),
+                note: document.getElementById('infaqNote').value
+            };
+            
+            infaqData.push(newInfaq);
+            localStorage.setItem('infaqData', JSON.stringify(infaqData));
+            
+            // Reset form
+            document.getElementById('infaqForm').reset();
+            document.getElementById('infaqDate').value = new Date().toISOString().split('T')[0];
+            
+            // Reload data
+            loadData();
+            updateDashboard();
+            
+            alert('Data infaq berhasil disimpan!');
+        });
+        
+        // Fungsi untuk menambah data sponsor
+        document.getElementById('sponsorForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const sponsorData = JSON.parse(localStorage.getItem('sponsorData'));
+            const newSponsor = {
+                date: document.getElementById('sponsorDate').value,
+                name: document.getElementById('sponsorName').value,
+                amount: parseInt(document.getElementById('sponsorAmount').value),
+                note: document.getElementById('sponsorNote').value
+            };
+            
+            sponsorData.push(newSponsor);
+            localStorage.setItem('sponsorData', JSON.stringify(sponsorData));
+            
+            // Reset form
+            document.getElementById('sponsorForm').reset();
+            document.getElementById('sponsorDate').value = new Date().toISOString().split('T')[0];
+            
+            // Reload data
+            loadData();
+            updateDashboard();
+            
+            alert('Data sponsorship berhasil disimpan!');
+        });
+        
+        // Fungsi untuk menambah data pengeluaran
+        document.getElementById('expenseForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const expenseData = JSON.parse(localStorage.getItem('expenseData'));
+            const newExpense = {
+                date: document.getElementById('expenseDate').value,
+                item: document.getElementById('expenseItem').value,
+                amount: parseInt(document.getElementById('expenseAmount').value),
+                note: document.getElementById('expenseNote').value
+            };
+            
+            expenseData.push(newExpense);
+            localStorage.setItem('expenseData', JSON.stringify(expenseData));
+            
+            // Reset form
+            document.getElementById('expenseForm').reset();
+            document.getElementById('expenseDate').value = new Date().toISOString().split('T')[0];
+            
+            // Reload data
+            loadData();
+            updateDashboard();
+            
+            alert('Data pengeluaran berhasil disimpan!');
+        });
+        
+        // Fungsi untuk menghapus data infaq
+        function deleteInfaq(index) {
+            if (confirm('Apakah Anda yakin ingin menghapus data infaq ini?')) {
+                const infaqData = JSON.parse(localStorage.getItem('infaqData'));
+                infaqData.splice(index, 1);
+                localStorage.setItem('infaqData', JSON.stringify(infaqData));
+                
+                loadData();
+                updateDashboard();
+                
+                alert('Data infaq berhasil dihapus!');
+            }
+        }
+        
+        // Fungsi untuk menghapus data sponsor
+        function deleteSponsor(index) {
+            if (confirm('Apakah Anda yakin ingin menghapus data sponsorship ini?')) {
+                const sponsorData = JSON.parse(localStorage.getItem('sponsorData'));
+                sponsorData.splice(index, 1);
+                localStorage.setItem('sponsorData', JSON.stringify(sponsorData));
+                
+                loadData();
+                updateDashboard();
+                
+                alert('Data sponsorship berhasil dihapus!');
+            }
+        }
+        
+        // Fungsi untuk menghapus data pengeluaran
+        function deleteExpense(index) {
+            if (confirm('Apakah Anda yakin ingin menghapus data pengeluaran ini?')) {
+                const expenseData = JSON.parse(localStorage.getItem('expenseData'));
+                expenseData.splice(index, 1);
+                localStorage.setItem('expenseData', JSON.stringify(expenseData));
+                
+                loadData();
+                updateDashboard();
+                
+                alert('Data pengeluaran berhasil dihapus!');
+            }
+        }
+        
+        // Fungsi untuk menghitung total infaq yang sudah ada
+        function calculateExistingTotal() {
+            const total = existingInfaqData.reduce((sum, item) => sum + item.amount, 0);
+            return total;
+        }
+        
+        // Tampilkan total infaq awal saat halaman dimuat
+        window.onload = function() {
+            const existingTotal = calculateExistingTotal();
+            console.log(`Total infaq yang sudah masuk: ${formatRupiah(existingTotal)} dari 15 donatur`);
+        };
+    </script>
+</body>
+</html>
